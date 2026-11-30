@@ -227,6 +227,11 @@ class EarnItViewModel
             pendingClaim: Boolean = false,
             silent: Boolean = false,
         ) {
+            // settings starts at the AppSettings() seed until the real DataStore value loads (see
+            // settingsLoaded's definition above) — reading unlockedMascotIds before that resolves
+            // would treat every already-unlocked mascot as newly unlocked, firing a spurious
+            // celebration on cold start.
+            settingsLoaded.first { it }
             val state = uiState.value
             val current = settings.value.unlockedMascotIds
             val newlyUnlocked =
