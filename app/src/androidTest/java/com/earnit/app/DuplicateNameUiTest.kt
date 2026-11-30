@@ -48,7 +48,7 @@ class DuplicateNameUiTest {
         composeTestRule.waitForTaskDetail()
 
         // ── Open a second new-task form ────────────────────────────────────────
-        composeTestRule.onNodeWithContentDescription("Tasks").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_TASKS_DESC).performClick()
         composeTestRule.onNodeWithContentDescription("New Task").performClick()
 
         // Enter a name that conflicts (lowercase — case-insensitive check)
@@ -70,7 +70,7 @@ class DuplicateNameUiTest {
         composeTestRule.waitForRewardDetail()
 
         // ── Open a second new-reward form ──────────────────────────────────────
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithContentDescription("New Reward").performClick()
 
         // Enter the same name

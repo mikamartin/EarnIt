@@ -56,7 +56,7 @@ class RewardProgressBarUiTest {
         composeTestRule.waitForRewardDetail()
 
         // A mandatory task linked to the reward, deliberately left unlogged.
-        composeTestRule.onNodeWithContentDescription("Tasks").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_TASKS_DESC).performClick()
         composeTestRule.onNodeWithContentDescription("New Task").performClick()
         composeTestRule.onNodeWithText(Strings.TASK_NAME_LABEL).performTextInput("Read Book")
         composeTestRule.onNodeWithText("Study Time").performClick()
@@ -65,7 +65,7 @@ class RewardProgressBarUiTest {
         composeTestRule.waitForTaskDetail()
 
         // A second, optional task worth the same 4 points — logging it alone meets the cost.
-        composeTestRule.onNodeWithContentDescription("Tasks").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_TASKS_DESC).performClick()
         composeTestRule.onNodeWithContentDescription("New Task").performClick()
         composeTestRule.onNodeWithText(Strings.TASK_NAME_LABEL).performTextInput("Do Homework")
         composeTestRule.onNodeWithText("Study Time").performClick()
@@ -73,7 +73,7 @@ class RewardProgressBarUiTest {
         composeTestRule.waitForTaskDetail()
 
         // Checkpoint: both tasks linked to the reward before logging either.
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithText("Study Time").performClick()
         composeTestRule.onNodeWithText("Read Book").assertIsDisplayed()
         composeTestRule.onNodeWithText("Do Homework").assertIsDisplayed()

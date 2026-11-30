@@ -45,12 +45,12 @@ class EmptyStateUiTest {
         composeTestRule.onNodeWithText(Strings.HOME_EMPTY_REWARDS).assertIsDisplayed()
 
         // ── Tasks tab ────────────────────────────────────────────────────────
-        composeTestRule.onNodeWithContentDescription("Tasks").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_TASKS_DESC).performClick()
         composeTestRule.onNodeWithText(Strings.TASKS_EMPTY_TITLE).assertIsDisplayed()
         composeTestRule.onNodeWithText(Strings.TASKS_EMPTY_BODY).assertIsDisplayed()
 
         // ── History tab — Completed Tasks (default sub-tab) ────────────────────
-        composeTestRule.onNodeWithContentDescription("History").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_HISTORY_DESC).performClick()
         composeTestRule.onNodeWithText(Strings.HISTORY_NO_TASKS).assertIsDisplayed()
 
         // ── History tab — Claimed Rewards ───────────────────────────────────────

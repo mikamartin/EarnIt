@@ -13,6 +13,7 @@ import com.earnit.app.data.TaskEntity
 import com.earnit.app.tags.Reward
 import com.earnit.app.tags.Task
 import com.earnit.app.tags.UiTest
+import com.earnit.app.ui.Strings
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import kotlinx.coroutines.runBlocking
@@ -74,7 +75,7 @@ class ProcessDeathRestoreTest {
 
         // Navigate away from the default start screen before the "kill", so a restored nav
         // Bundle would be observable if one existed.
-        composeTestRule.onNodeWithContentDescription("Tasks").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_TASKS_DESC).performClick()
         composeTestRule.onNodeWithText("Morning Run").assertIsDisplayed()
 
         composeTestRule.activityRule.scenario.close()

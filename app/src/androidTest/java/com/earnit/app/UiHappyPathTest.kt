@@ -16,6 +16,7 @@ import com.earnit.app.tags.Reward
 import com.earnit.app.tags.Smoke
 import com.earnit.app.tags.Task
 import com.earnit.app.tags.UiTest
+import com.earnit.app.ui.Strings
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import kotlinx.coroutines.runBlocking
@@ -63,7 +64,7 @@ class UiHappyPathTest {
     @Test
     fun createTask_createReward_linkTask_log_claim_appearsInHistory() {
         // ── Step 1: Create a task ──────────────────────────────────────────────
-        composeTestRule.onNodeWithContentDescription("Tasks").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_TASKS_DESC).performClick()
         composeTestRule.onNodeWithContentDescription("New Task").performClick()
 
         composeTestRule.onNodeWithText("Task name").performClick()
@@ -72,7 +73,7 @@ class UiHappyPathTest {
         composeTestRule.onNodeWithText("SAVE").performClick()
 
         // ── Step 2: Create a reward ────────────────────────────────────────────
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithContentDescription("New Reward").performClick()
 
         composeTestRule.onNodeWithText("Reward name").performClick()
@@ -85,7 +86,7 @@ class UiHappyPathTest {
         composeTestRule.onNodeWithText("SAVE").performClick()
 
         // ── Step 3: Open reward detail and link the task ───────────────────────
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithText("Coffee Treat").performClick()
 
         composeTestRule.onNodeWithText("Add task").performClick()
@@ -99,7 +100,7 @@ class UiHappyPathTest {
         composeTestRule.onNodeWithText("Morning Run").assertIsDisplayed()
 
         // ── Step 4: Log from the Prizes home-screen card ───────────────────────
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
 
         // Checkpoint 2: + LOG must be present (allTasks non-empty; if still empty the card
         // shows "Add tasks" instead, meaning ADD SELECTED's Room write hasn't propagated).
@@ -127,7 +128,7 @@ class UiHappyPathTest {
         composeTestRule.onNodeWithText("Archive Only").performClick()
 
         // ── Step 7: Verify History ─────────────────────────────────────────────
-        composeTestRule.onNodeWithContentDescription("History").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_HISTORY_DESC).performClick()
         composeTestRule.onNodeWithText("Claimed Rewards").performClick()
 
         composeTestRule.onNodeWithText("Coffee Treat").assertIsDisplayed()

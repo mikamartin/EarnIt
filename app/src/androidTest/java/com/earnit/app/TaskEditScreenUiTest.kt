@@ -73,7 +73,7 @@ class TaskEditScreenUiTest {
     @Test
     fun screenCancel_popsBackWithoutSavingTask() {
         composeTestRule.cancelNewEntityAndAssertDiscarded(
-            tabContentDescription = "Tasks",
+            tabContentDescription = Strings.NAV_TASKS_DESC,
             newEntityContentDescription = Strings.NEW_TASK_DESC,
             nameFieldLabel = Strings.TASK_NAME_LABEL,
             name = "Abandoned Task",
@@ -96,7 +96,7 @@ class TaskEditScreenUiTest {
 
     @Test
     fun iconPicker_selectingEmojiUpdatesButtonAndDismissesDialog() {
-        composeTestRule.onNodeWithContentDescription("Tasks").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_TASKS_DESC).performClick()
         composeTestRule.onNodeWithContentDescription("New Task").performClick()
 
         // Default icon button shows the placeholder checkmark until an emoji is picked.
@@ -113,14 +113,14 @@ class TaskEditScreenUiTest {
     @Test
     fun groupPicker_selectExistingGroup_createNewGroup_clearNewGroup() {
         // Seed an existing group via a first task.
-        composeTestRule.onNodeWithContentDescription("Tasks").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_TASKS_DESC).performClick()
         composeTestRule.onNodeWithContentDescription("New Task").performClick()
         composeTestRule.onNodeWithText(Strings.TASK_NAME_LABEL).performTextInput("Vacuum")
         composeTestRule.onNodeWithText(Strings.TASK_GROUP_PLACEHOLDER).performTextInput("Chores")
         composeTestRule.onNodeWithText("SAVE").performClick()
         composeTestRule.waitForTaskDetail()
 
-        composeTestRule.onNodeWithContentDescription("Tasks").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_TASKS_DESC).performClick()
         composeTestRule.onNodeWithContentDescription("New Task").performClick()
 
         // Selecting the existing group updates the collapsible header label.
@@ -145,7 +145,7 @@ class TaskEditScreenUiTest {
 
     @Test
     fun autoPoints_slidersUpdateComputedTotal() {
-        composeTestRule.onNodeWithContentDescription("Tasks").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_TASKS_DESC).performClick()
         composeTestRule.onNodeWithContentDescription("New Task").performClick()
 
         composeTestRule.onNodeWithContentDescription(Strings.TASK_AUTO_POINTS_DESC).performClick()
@@ -170,7 +170,7 @@ class TaskEditScreenUiTest {
 
     @Test
     fun manualPoints_digitFilterStripsNonDigits() {
-        composeTestRule.onNodeWithContentDescription("Tasks").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_TASKS_DESC).performClick()
         composeTestRule.onNodeWithContentDescription("New Task").performClick()
 
         // Auto-points is off by default for a new task — the manual Points field is shown, prefilled "4".
@@ -187,7 +187,7 @@ class TaskEditScreenUiTest {
         composeTestRule.createReward("Bike Ride", cost = "5")
         composeTestRule.waitForRewardDetail()
 
-        composeTestRule.onNodeWithContentDescription("Tasks").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_TASKS_DESC).performClick()
         composeTestRule.onNodeWithContentDescription("New Task").performClick()
 
         composeTestRule.onNodeWithText(Strings.TASK_USE_TO_GET).assertIsDisplayed()
@@ -259,7 +259,7 @@ class TaskEditScreenUiTest {
         composeTestRule.waitForRewardDetail()
 
         // Create a task linked to that reward as mandatory.
-        composeTestRule.onNodeWithContentDescription("Tasks").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_TASKS_DESC).performClick()
         composeTestRule.onNodeWithContentDescription("New Task").performClick()
         composeTestRule.onNodeWithText(Strings.TASK_NAME_LABEL).performTextInput("Read Book")
         composeTestRule.onNodeWithText("Study Time").performClick()

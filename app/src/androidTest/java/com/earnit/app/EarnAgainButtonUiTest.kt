@@ -62,7 +62,7 @@ class EarnAgainButtonUiTest {
             val rewardId = repository.upsertReward(RewardEntity(name = "Coffee Treat", cost = 5))
             repository.claimReward(rewardId, startOver = false)
 
-            composeTestRule.onNodeWithContentDescription("History").performClick()
+            composeTestRule.onNodeWithContentDescription(Strings.NAV_HISTORY_DESC).performClick()
             composeTestRule.onNodeWithText(Strings.HISTORY_TAB_REWARDS).performClick()
             composeTestRule.onNodeWithText("Coffee Treat").assertIsDisplayed()
 
@@ -77,7 +77,7 @@ class EarnAgainButtonUiTest {
             }
 
             // Checkpoint: a new, active "Coffee Treat" reward appears on Prizes.
-            composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+            composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
             composeTestRule.onNodeWithText("Coffee Treat").assertIsDisplayed()
 
             val newCopies =
@@ -104,11 +104,11 @@ class EarnAgainButtonUiTest {
             repository.logCompletion(task, rewardId = rewardId, detail = "Felt great")
             repository.claimReward(rewardId, startOver = false)
 
-            composeTestRule.onNodeWithContentDescription("History").performClick()
+            composeTestRule.onNodeWithContentDescription(Strings.NAV_HISTORY_DESC).performClick()
             composeTestRule.onNodeWithText(Strings.HISTORY_TAB_REWARDS).performClick()
             composeTestRule.onNodeWithContentDescription(Strings.HISTORY_EARN_AGAIN).performClick()
 
-            composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+            composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
             composeTestRule.onNodeWithText("Coffee Treat").performClick()
 
             composeTestRule.waitUntil(timeoutMillis = 5_000) {
@@ -124,7 +124,7 @@ class EarnAgainButtonUiTest {
             val rewardId = repository.upsertReward(RewardEntity(name = "Coffee Treat", cost = 5))
             repository.claimReward(rewardId, startOver = false)
 
-            composeTestRule.onNodeWithContentDescription("History").performClick()
+            composeTestRule.onNodeWithContentDescription(Strings.NAV_HISTORY_DESC).performClick()
             composeTestRule.onNodeWithText(Strings.HISTORY_TAB_REWARDS).performClick()
 
             // First tap creates the active copy.
@@ -166,7 +166,7 @@ class EarnAgainButtonUiTest {
             val rewardId = repository.upsertReward(RewardEntity(name = "Coffee Treat", cost = 5))
             repository.claimReward(rewardId, startOver = false)
 
-            composeTestRule.onNodeWithContentDescription("History").performClick()
+            composeTestRule.onNodeWithContentDescription(Strings.NAV_HISTORY_DESC).performClick()
             composeTestRule.onNodeWithText(Strings.HISTORY_TAB_REWARDS).performClick()
             composeTestRule.onNodeWithContentDescription(Strings.HISTORY_EARN_AGAIN).performClick()
 

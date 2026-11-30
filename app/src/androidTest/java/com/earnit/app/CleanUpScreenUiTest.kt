@@ -64,7 +64,7 @@ class CleanUpScreenUiTest {
             repository.logCompletion(task, rewardId = rewardId, detail = "kept")
         }
 
-        composeTestRule.onNodeWithContentDescription("Settings").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_SETTINGS_DESC).performClick()
         composeTestRule.onNodeWithText(Strings.SETTINGS_CLEANUP_ROW).performScrollTo().performClick()
         composeTestRule.onNodeWithText(Strings.CLEANUP_SCREEN_TITLE).assertIsDisplayed()
     }

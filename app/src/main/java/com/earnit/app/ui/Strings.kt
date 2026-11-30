@@ -5,6 +5,12 @@ object Strings {
 
     fun appTitle(nickname: String) = if (nickname.isNotBlank()) "Earn It, $nickname!" else "Earn It!"
 
+    // Bottom nav tab content descriptions — these tabs have no visible text label, only an icon.
+    const val NAV_PRIZES_DESC = "Prizes"
+    const val NAV_TASKS_DESC = "Tasks"
+    const val NAV_HISTORY_DESC = "History"
+    const val NAV_SETTINGS_DESC = "Settings"
+
     const val ABOUT_TEASER = "the idea, support and feedback options"
     const val ABOUT_THE_IDEA_TITLE = "The idea"
     const val ABOUT_THE_IDEA_BODY =

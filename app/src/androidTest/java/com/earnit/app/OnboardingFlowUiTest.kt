@@ -106,7 +106,7 @@ class OnboardingFlowUiTest {
         composeTestRule.onNodeWithText("Clean the garage").assertIsDisplayed()
 
         // Onboarding is marked seen — a second reward creation shouldn't show the tutorial again.
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithContentDescription(Strings.NEW_REWARD_DESC).performClick()
         composeTestRule.onNodeWithText(Strings.REWARD_NAME_LABEL).assertIsDisplayed()
         composeTestRule.onNodeWithText(Strings.ONBOARDING_INTRO_LINE_1).assertDoesNotExist()
@@ -114,7 +114,7 @@ class OnboardingFlowUiTest {
 
     @Test
     fun replayTutorial_fromSettings_retriggersFlow() {
-        composeTestRule.onNodeWithContentDescription("Settings").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_SETTINGS_DESC).performClick()
         composeTestRule.onNodeWithText(Strings.SETTINGS_REPLAY_TUTORIAL_LABEL).performClick()
 
         composeTestRule.waitUntil(timeoutMillis = 5_000) {
@@ -131,7 +131,7 @@ class OnboardingFlowUiTest {
         composeTestRule.createReward(Strings.ONBOARDING_STARTER_CHIP_1, cost = "5")
         composeTestRule.waitForRewardDetail()
 
-        composeTestRule.onNodeWithContentDescription("Settings").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_SETTINGS_DESC).performClick()
         composeTestRule.onNodeWithText(Strings.SETTINGS_REPLAY_TUTORIAL_LABEL).performClick()
         composeTestRule.waitUntil(timeoutMillis = 5_000) {
             composeTestRule.onAllNodesWithText(Strings.ONBOARDING_INTRO_LINE_1).fetchSemanticsNodes().isNotEmpty()

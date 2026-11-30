@@ -16,7 +16,7 @@ import com.earnit.app.ui.Strings
  * form via a different entry point stay inline at their call site.
  */
 fun ComposeTestRule.createTask(name: String) {
-    onNodeWithContentDescription("Tasks").performClick()
+    onNodeWithContentDescription(Strings.NAV_TASKS_DESC).performClick()
     onNodeWithContentDescription(Strings.NEW_TASK_DESC).performClick()
     onNodeWithText(Strings.TASK_NAME_LABEL).performTextInput(name)
     onNodeWithText("SAVE").performClick()
@@ -31,7 +31,7 @@ fun ComposeTestRule.createReward(
     name: String,
     cost: String? = null,
 ) {
-    onNodeWithContentDescription("Prizes").performClick()
+    onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
     onNodeWithContentDescription(Strings.NEW_REWARD_DESC).performClick()
     onNodeWithText(Strings.REWARD_NAME_LABEL).performTextInput(name)
     if (cost != null) {

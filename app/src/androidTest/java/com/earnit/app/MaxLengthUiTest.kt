@@ -81,7 +81,7 @@ class MaxLengthUiTest {
     fun taskNameInput_isCappedAtMaxChars() {
         val atCap = "A".repeat(TASK_NAME_MAX_CHARS)
 
-        composeTestRule.onNodeWithContentDescription("Tasks").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_TASKS_DESC).performClick()
         composeTestRule.onNodeWithContentDescription("New Task").performClick()
         composeTestRule.onNodeWithText("Task name").performTextInput(atCap)
         composeTestRule.onNodeWithText(atCap).assertExists()
@@ -95,7 +95,7 @@ class MaxLengthUiTest {
     fun rewardNameInput_isCappedAtMaxChars() {
         val atCap = "B".repeat(REWARD_NAME_MAX_CHARS)
 
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithContentDescription("New Reward").performClick()
         composeTestRule.onNodeWithText("Reward name").performTextInput(atCap)
         composeTestRule.onNodeWithText(atCap).assertExists()
@@ -109,7 +109,7 @@ class MaxLengthUiTest {
     fun rewardDescriptionInput_isCappedAtMaxChars() {
         val atCap = "C".repeat(REWARD_DESC_MAX_CHARS)
 
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithContentDescription("New Reward").performClick()
         composeTestRule.onNodeWithText("Description (optional)").performTextInput(atCap)
         composeTestRule.onNodeWithText(atCap).assertExists()
@@ -123,7 +123,7 @@ class MaxLengthUiTest {
     fun taskGroupNameInput_isCappedAtMaxChars() {
         val atCap = "D".repeat(TASK_GROUP_MAX_CHARS)
 
-        composeTestRule.onNodeWithContentDescription("Tasks").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_TASKS_DESC).performClick()
         composeTestRule.onNodeWithContentDescription("New Task").performClick()
         composeTestRule.onNodeWithText(Strings.TASK_GROUP_PLACEHOLDER).performTextInput(atCap)
         composeTestRule.onNodeWithText(atCap).assertExists()
@@ -137,7 +137,7 @@ class MaxLengthUiTest {
     fun nicknameInput_isCappedAtMaxChars() {
         val atCap = "E".repeat(NICKNAME_MAX_CHARS)
 
-        composeTestRule.onNodeWithContentDescription("Settings").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_SETTINGS_DESC).performClick()
         // Nickname seeded to "Babe" in setUp() — clear it before testing the cap.
         composeTestRule.onNodeWithText("Babe").performTextClearance()
         composeTestRule.onNodeWithText(Strings.SETTINGS_NAME_PLACEHOLDER).performTextInput(atCap)
