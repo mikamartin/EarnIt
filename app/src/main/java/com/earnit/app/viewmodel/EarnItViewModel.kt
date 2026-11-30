@@ -273,21 +273,28 @@ class EarnItViewModel
         fun deleteTask(
             taskId: Long,
             onComplete: () -> Unit,
-        ) {
-            viewModelScope.launch {
-                repository.deleteTask(taskId)
-                refreshWidgets()
-                onComplete()
-            }
+        ) = launchAndComplete(onComplete) {
+            repository.deleteTask(taskId)
+            refreshWidgets()
         }
 
         fun deleteReward(
             rewardId: Long,
             onComplete: () -> Unit,
+        ) = launchAndComplete(onComplete) {
+            repository.deleteReward(rewardId)
+            refreshWidgets()
+        }
+
+        // Shared shape behind every mutation that just runs a suspend block and then signals
+        // completion — collapses the repeated viewModelScope.launch { ...; onComplete() }
+        // boilerplate that would otherwise appear at each call site.
+        private fun launchAndComplete(
+            onComplete: () -> Unit = {},
+            block: suspend () -> Unit,
         ) {
             viewModelScope.launch {
-                repository.deleteReward(rewardId)
-                refreshWidgets()
+                block()
                 onComplete()
             }
         }
@@ -418,34 +425,17 @@ class EarnItViewModel
 
         // ── Cleanup ───────────────────────────────────────────────────────────────
 
-        fun clearAllLogs(onComplete: () -> Unit = {}) {
-            viewModelScope.launch {
-                repository.clearAllLogs()
-                onComplete()
-            }
-        }
+        fun clearAllLogs(onComplete: () -> Unit = {}) = launchAndComplete(onComplete) { repository.clearAllLogs() }
 
-        fun clearAllTasks(onComplete: () -> Unit = {}) {
-            viewModelScope.launch {
-                repository.clearAllTasks()
-                onComplete()
-            }
-        }
+        fun clearAllTasks(onComplete: () -> Unit = {}) = launchAndComplete(onComplete) { repository.clearAllTasks() }
 
-        fun clearAllRewards(onComplete: () -> Unit = {}) {
-            viewModelScope.launch {
-                repository.clearAllRewards()
-                onComplete()
-            }
-        }
+        fun clearAllRewards(onComplete: () -> Unit = {}) = launchAndComplete(onComplete) { repository.clearAllRewards() }
 
-        fun clearAll(onComplete: () -> Unit = {}) {
-            viewModelScope.launch {
+        fun clearAll(onComplete: () -> Unit = {}) =
+            launchAndComplete(onComplete) {
                 repository.clearAll()
                 settingsRepository.resetForWipeEverything()
-                onComplete()
             }
-        }
 
         fun importTemplate(
             template: TaskTemplate,
@@ -475,12 +465,7 @@ class EarnItViewModel
         fun debugBackdateLastLog(
             hoursAgo: Int,
             onComplete: () -> Unit = {},
-        ) {
-            viewModelScope.launch {
-                repository.debugBackdateLastLog(hoursAgo)
-                onComplete()
-            }
-        }
+        ) = launchAndComplete(onComplete) { repository.debugBackdateLastLog(hoursAgo) }
 
         fun debugGetLastLogIdleHours(onResult: (Long?) -> Unit) {
             viewModelScope.launch {
