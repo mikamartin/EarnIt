@@ -159,6 +159,7 @@ class EarnItViewModel
                 } else {
                     repository.updateTaskRewards(task.id, rewardLinks)
                 }
+                refreshWidgets()
             }
         }
 
@@ -194,6 +195,7 @@ class EarnItViewModel
                     val id = repository.upsertReward(reward)
                     repository.saveRewardTasks(id, tasks)
                     if (rewardId == 0L) _pendingRewardId.value = id
+                    refreshWidgets()
                 }
             }
         }
@@ -275,6 +277,7 @@ class EarnItViewModel
         ) {
             viewModelScope.launch {
                 repository.deleteTask(taskId)
+                refreshWidgets()
                 onComplete()
             }
         }
@@ -285,6 +288,7 @@ class EarnItViewModel
         ) {
             viewModelScope.launch {
                 repository.deleteReward(rewardId)
+                refreshWidgets()
                 onComplete()
             }
         }
