@@ -251,6 +251,8 @@ class EarnItViewModel
             }
         }
 
+        // Best-effort only — a widget update failure (e.g. no widget currently placed) should
+        // never interrupt the data mutation that triggered it.
         private suspend fun refreshWidgets() {
             try {
                 EarnItGlanceWidget().updateAll(context)
