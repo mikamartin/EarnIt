@@ -1,0 +1,31 @@
+name: Check skip
+description: >
+  Skips the caller's CI job when the current push to main is a merge commit
+  whose tree already matches its PR-head parent's tree -- already tested on
+  the PR run. Caller must check out the repo with fetch-depth: 0 first, so
+  both the merge commit and its parents are available.
+
+outputs:
+  skip:
+    description: "'true' if the caller's job should be skipped"
+    value: ${{ steps.check.outputs.skip }}
+
+runs:
+  using: composite
+  steps:
+    - name: Skip if this push is a merge already tested on its PR
+      id: check
+      shell: bash
+      run: |
+        if [ "${{ github.event_name }}" != "push" ]; then
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+
+        parent_count=$(git cat-file -p HEAD | grep -c '^parent ')
+        if [ "$parent_count" -eq 2 ] && [ "$(git rev-parse HEAD^{tree})" = "$(git rev-parse HEAD^2^{tree})" ]; then
+          echo "Merge commit's tree matches its PR-head parent's tree -- already tested on the PR run."
+          echo "skip=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+        fi

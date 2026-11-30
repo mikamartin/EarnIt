@@ -12,7 +12,22 @@ permissions:
   pull-requests: write
 
 jobs:
+  check-skip:
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Check skip
+        id: check
+        uses: ./.github/actions/check-skip
+
   build-lint-test:
+    needs: check-skip
+    if: needs.check-skip.outputs.skip != 'true'
     runs-on: ubuntu-latest
 
     steps:
