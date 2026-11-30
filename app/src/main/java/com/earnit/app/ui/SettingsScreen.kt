@@ -212,19 +212,7 @@ private fun SettingsAppearanceSection(
     highlightedMascot: MascotId?,
     onHighlightedMascotChange: (MascotId?) -> Unit,
 ) {
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 4.dp, top = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            Strings.SETTINGS_SECTION_APPEARANCE,
-            style = MaterialTheme.typography.labelSmall,
-            fontWeight = FontWeight.ExtraBold,
-            letterSpacing = 1.2.sp,
-            color = MaterialTheme.colorScheme.secondary,
-            modifier = Modifier.weight(1f),
-        )
-    }
+    SettingsSectionHeader(Strings.SETTINGS_SECTION_APPEARANCE)
     SettingsNicknameCard(viewModel, settings)
     SettingsThemeCard(viewModel, settings)
     SettingsMascotAndQuoteCard(
