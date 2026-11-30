@@ -1,0 +1,52 @@
+name: Skip if PR already passed
+description: >
+  For a push event on main, checks whether the merging PR's head commit already
+  passed the named checks during its pull_request run, so the redundant
+  post-merge run can be skipped.
+
+inputs:
+  check-names:
+    description: Comma-separated check run names that must all have succeeded on the PR's head commit
+    required: true
+
+outputs:
+  skip:
+    description: "true if all named checks already succeeded on the PR's head commit"
+    value: ${{ steps.check.outputs.skip }}
+
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        REPO: ${{ github.repository }}
+        COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+        CHECK_NAMES: ${{ inputs.check-names }}
+      run: |
+        echo "skip=false" >> "$GITHUB_OUTPUT"
+
+        PR_NUMBER=$(printf '%s' "$COMMIT_MESSAGE" | grep -oP '#\K\d+' | head -1 || true)
+        if [ -z "$PR_NUMBER" ]; then
+          echo "No PR number found in commit message; running CI normally."
+          exit 0
+        fi
+
+        HEAD_SHA=$(gh pr view "$PR_NUMBER" --json headRefOid -q .headRefOid 2>/dev/null || true)
+        if [ -z "$HEAD_SHA" ]; then
+          echo "Could not resolve head SHA for PR #$PR_NUMBER; running CI normally."
+          exit 0
+        fi
+
+        IFS=',' read -ra NAMES <<< "$CHECK_NAMES"
+        for NAME in "${NAMES[@]}"; do
+          CONCLUSION=$(gh api "repos/$REPO/commits/$HEAD_SHA/check-runs" -q ".check_runs[] | select(.name==\"$NAME\") | .conclusion" 2>/dev/null | head -1 || true)
+          if [ "$CONCLUSION" != "success" ]; then
+            echo "Check '$NAME' on $HEAD_SHA was '$CONCLUSION' (not success); running CI normally."
+            exit 0
+          fi
+        done
+
+        echo "All checks already succeeded on PR #$PR_NUMBER head $HEAD_SHA; skipping redundant run."
+        echo "skip=true" >> "$GITHUB_OUTPUT"

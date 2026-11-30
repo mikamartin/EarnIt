@@ -12,7 +12,26 @@ permissions:
   pull-requests: write
 
 jobs:
+  check-redundant:
+    # Pushing to main always follows a merged PR here, so the push-triggered run is
+    # redundant with the pull_request run on the same code — unless this check can't
+    # confirm that, in which case it falls back to running CI normally.
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/skip-if-pr-passed
+        id: check
+        with:
+          check-names: build-lint-test
+
   build-lint-test:
+    needs: check-redundant
+    if: |
+      always() &&
+      (needs.check-redundant.result == 'skipped' || needs.check-redundant.outputs.skip != 'true')
     runs-on: ubuntu-latest
 
     steps:
