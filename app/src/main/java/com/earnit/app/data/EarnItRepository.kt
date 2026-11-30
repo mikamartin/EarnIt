@@ -217,17 +217,19 @@ class EarnItRepository
                 CopyRewardOutcome.ADDED
             }
 
-        suspend fun updateRewardsSortOrder(orderedIds: List<Long>) {
-            orderedIds.forEachIndexed { index, rewardId ->
-                rewardDao.updateSortOrder(rewardId, index)
+        suspend fun updateRewardsSortOrder(orderedIds: List<Long>) =
+            database.withTransaction {
+                orderedIds.forEachIndexed { index, rewardId ->
+                    rewardDao.updateSortOrder(rewardId, index)
+                }
             }
-        }
 
-        suspend fun updateTasksSortOrder(orderedIds: List<Long>) {
-            orderedIds.forEachIndexed { index, taskId ->
-                taskDao.updateSortOrder(taskId, index)
+        suspend fun updateTasksSortOrder(orderedIds: List<Long>) =
+            database.withTransaction {
+                orderedIds.forEachIndexed { index, taskId ->
+                    taskDao.updateSortOrder(taskId, index)
+                }
             }
-        }
 
         // ── Export / Import ───────────────────────────────────────────────────────
 
