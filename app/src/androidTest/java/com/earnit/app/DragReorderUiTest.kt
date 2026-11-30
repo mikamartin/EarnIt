@@ -12,6 +12,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.earnit.app.tags.Reward
 import com.earnit.app.tags.Task
 import com.earnit.app.tags.UiTest
+import com.earnit.app.ui.Strings
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import org.junit.Assert.assertTrue
@@ -87,7 +88,7 @@ class DragReorderUiTest {
         addReward("Card A")
         addReward("Card B")
         addReward("Card C")
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
 
         composeTestRule.waitUntil(timeoutMillis = 5_000) {
             composeTestRule.onAllNodesWithText("Card A").fetchSemanticsNodes().isNotEmpty() &&
@@ -121,7 +122,7 @@ class DragReorderUiTest {
         addTask("Task A")
         addTask("Task B")
         addTask("Task C")
-        composeTestRule.onNodeWithContentDescription("Tasks").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_TASKS_DESC).performClick()
 
         composeTestRule.waitUntil(timeoutMillis = 5_000) {
             composeTestRule.onAllNodesWithText("Task A").fetchSemanticsNodes().isNotEmpty() &&

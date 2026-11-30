@@ -55,19 +55,19 @@ class RewardAllTasksLoggedHintUiTest {
 
     /** Creates "Coffee Treat" with a single non-repeatable, optional task and logs it. */
     private fun createRewardWithOneLoggedTask() {
-        composeTestRule.onNodeWithContentDescription("Tasks").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_TASKS_DESC).performClick()
         composeTestRule.onNodeWithContentDescription("New Task").performClick()
         composeTestRule.onNodeWithText("Task name").performClick()
         composeTestRule.onNodeWithText("Task name").performTextInput("Morning Run")
         composeTestRule.onNodeWithText("SAVE").performClick()
 
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithContentDescription("New Reward").performClick()
         composeTestRule.onNodeWithText("Reward name").performClick()
         composeTestRule.onNodeWithText("Reward name").performTextInput("Coffee Treat")
         composeTestRule.onNodeWithText("SAVE").performClick()
 
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithText("Coffee Treat").performClick()
         composeTestRule.onNodeWithText("Add task").performClick()
         composeTestRule.onNodeWithText("Morning Run").performClick()
@@ -102,7 +102,7 @@ class RewardAllTasksLoggedHintUiTest {
         createRewardWithOneLoggedTask()
 
         // Back out to the Prizes list, where the reward's card renders its own LOG button.
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
 
         composeTestRule.waitUntil(timeoutMillis = 5_000) {
             composeTestRule

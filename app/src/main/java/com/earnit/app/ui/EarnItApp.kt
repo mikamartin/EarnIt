@@ -103,10 +103,10 @@ private data class NavItem(
 
 private val navItems =
     listOf(
-        NavItem(Screen.Home, "Prizes", Icons.Default.EmojiEvents, paletteIndex = 0),
-        NavItem(Screen.Tasks, "Tasks", emoji = "⚔️", paletteIndex = 1),
-        NavItem(Screen.History, "History", Icons.Default.History, paletteIndex = 1),
-        NavItem(Screen.Settings, "Settings", Icons.Default.Settings, paletteIndex = 2),
+        NavItem(Screen.Home, Strings.NAV_PRIZES_DESC, Icons.Default.EmojiEvents, paletteIndex = 0),
+        NavItem(Screen.Tasks, Strings.NAV_TASKS_DESC, emoji = "⚔️", paletteIndex = 1),
+        NavItem(Screen.History, Strings.NAV_HISTORY_DESC, Icons.Default.History, paletteIndex = 1),
+        NavItem(Screen.Settings, Strings.NAV_SETTINGS_DESC, Icons.Default.Settings, paletteIndex = 2),
     )
 
 private fun routeToTab(route: String?): String =

@@ -8,6 +8,7 @@ import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.earnit.app.tags.Task
 import com.earnit.app.tags.UiTest
+import com.earnit.app.ui.Strings
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import org.junit.Before
@@ -39,7 +40,7 @@ class TaskLibraryImportUiTest {
     @Test
     fun importTemplate_addsTasksToTaskList() {
         // ── Open the Task Library from the Tasks tab ────────────────────────────
-        composeTestRule.onNodeWithContentDescription("Tasks").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_TASKS_DESC).performClick()
         composeTestRule.onNodeWithText("Library").performClick()
 
         // ── Expand the "Healthy Living" template and add all 10 tasks ───────────

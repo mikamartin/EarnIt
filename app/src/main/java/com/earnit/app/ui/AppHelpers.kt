@@ -1,6 +1,8 @@
 package com.earnit.app.ui
 
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.TextFieldColors
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -13,6 +15,24 @@ internal val buttonLabelStyle: TextStyle
         MaterialTheme.typography.labelSmall.copy(
             letterSpacing = 0.8.sp,
             fontWeight = FontWeight.ExtraBold,
+        )
+
+/** Standard OutlinedTextField colors — primary-tinted border and label. */
+internal val earnItTextFieldColors: TextFieldColors
+    @Composable get() =
+        OutlinedTextFieldDefaults.colors(
+            focusedBorderColor = MaterialTheme.colorScheme.primary,
+            unfocusedBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f),
+            focusedLabelColor = MaterialTheme.colorScheme.primary,
+            unfocusedLabelColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.6f),
+        )
+
+/** Lighter-weight OutlinedTextField colors for search bars — border only, no label. */
+internal val earnItSearchFieldColors: TextFieldColors
+    @Composable get() =
+        OutlinedTextFieldDefaults.colors(
+            focusedBorderColor = MaterialTheme.colorScheme.primary,
+            unfocusedBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.4f),
         )
 
 internal fun android.view.View.hapticTap() = performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY)

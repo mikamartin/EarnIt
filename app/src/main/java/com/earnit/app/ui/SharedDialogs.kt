@@ -42,7 +42,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Text
@@ -220,9 +219,7 @@ fun LogTaskDialog(
             TextButton(onClick = onDismiss) {
                 Text(
                     Strings.DIALOG_CANCEL,
-                    style = MaterialTheme.typography.labelSmall,
-                    letterSpacing = 0.8.sp,
-                    fontWeight = FontWeight.ExtraBold,
+                    style = buttonLabelStyle,
                 )
             }
         },
@@ -484,11 +481,7 @@ fun AddTaskToRewardDialog(
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(12.dp),
-                            colors =
-                                OutlinedTextFieldDefaults.colors(
-                                    focusedBorderColor = MaterialTheme.colorScheme.primary,
-                                    unfocusedBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.4f),
-                                ),
+                            colors = earnItSearchFieldColors,
                             leadingIcon = { Icon(Icons.Default.Search, null, modifier = Modifier.size(18.dp)) },
                             trailingIcon =
                                 if (query.isNotEmpty()) {
@@ -586,9 +579,7 @@ fun AddTaskToRewardDialog(
                         Spacer(Modifier.width(6.dp))
                         Text(
                             Strings.ADD_TASK_CREATE_BTN,
-                            style = MaterialTheme.typography.labelSmall,
-                            letterSpacing = 0.8.sp,
-                            fontWeight = FontWeight.ExtraBold,
+                            style = buttonLabelStyle,
                         )
                     }
                 }
@@ -613,9 +604,7 @@ fun AddTaskToRewardDialog(
             TextButton(onClick = onDismiss) {
                 Text(
                     Strings.DIALOG_CANCEL,
-                    style = MaterialTheme.typography.labelSmall,
-                    letterSpacing = 0.8.sp,
-                    fontWeight = FontWeight.ExtraBold,
+                    style = buttonLabelStyle,
                 )
             }
         },

@@ -48,7 +48,7 @@ class TaskLibraryScreenUiTest {
         composeTestRule.createTask("Morning Run")
         composeTestRule.waitForTaskDetail()
 
-        composeTestRule.onNodeWithContentDescription("Tasks").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_TASKS_DESC).performClick()
         composeTestRule.onNodeWithText("Library").performClick()
         composeTestRule.onNodeWithText(Strings.LIBRARY_TITLE).assertIsDisplayed()
 

@@ -55,7 +55,7 @@ class RewardLimitUiTest {
         composeTestRule.createReward("Solo Reward", cost = "5")
 
         // Navigate back to the Prizes home screen
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
 
         // ── Tap the FAB while at max ───────────────────────────────────────────
         composeTestRule.onNodeWithContentDescription("New Reward").performClick()

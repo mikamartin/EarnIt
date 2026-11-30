@@ -56,7 +56,7 @@ class SharedDialogsCancelUiTest {
         composeTestRule.createTask("Morning Run")
         composeTestRule.waitForTaskDetail()
 
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithContentDescription(Strings.NEW_REWARD_DESC).performClick()
         composeTestRule.onNodeWithText(Strings.REWARD_NAME_LABEL).performTextInput("Coffee Treat")
         composeTestRule.onNodeWithText(Strings.REWARD_ADD_TASK_BTN).performClick()
@@ -64,7 +64,7 @@ class SharedDialogsCancelUiTest {
         composeTestRule.onNodeWithText(Strings.ADD_TASK_CONFIRM_BTN).performClick()
         composeTestRule.onNodeWithText("SAVE").performClick()
 
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.waitUntil(timeoutMillis = 5_000) {
             composeTestRule.onAllNodesWithText(Strings.LOG_BTN).fetchSemanticsNodes().isNotEmpty()
         }
@@ -92,7 +92,7 @@ class SharedDialogsCancelUiTest {
         composeTestRule.createTask("Morning Run")
         composeTestRule.waitForTaskDetail()
 
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithContentDescription(Strings.NEW_REWARD_DESC).performClick()
         composeTestRule.onNodeWithText(Strings.REWARD_NAME_LABEL).performTextInput("Coffee Treat")
         composeTestRule.onNodeWithText(Strings.REWARD_COST_LABEL).performTextClearance()
@@ -102,7 +102,7 @@ class SharedDialogsCancelUiTest {
         composeTestRule.onNodeWithText(Strings.ADD_TASK_CONFIRM_BTN).performClick()
         composeTestRule.onNodeWithText("SAVE").performClick()
 
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.waitUntil(timeoutMillis = 5_000) {
             composeTestRule.onAllNodesWithText(Strings.LOG_BTN).fetchSemanticsNodes().isNotEmpty()
         }
@@ -130,7 +130,7 @@ class SharedDialogsCancelUiTest {
         composeTestRule.createTask("Walk Dog")
         composeTestRule.waitForTaskDetail()
 
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithContentDescription(Strings.NEW_REWARD_DESC).performClick()
         composeTestRule.onNodeWithText(Strings.REWARD_NAME_LABEL).performTextInput("Evening Walk")
 
@@ -147,7 +147,7 @@ class SharedDialogsCancelUiTest {
         composeTestRule.createTask("Read")
         composeTestRule.waitForTaskDetail()
 
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithContentDescription(Strings.NEW_REWARD_DESC).performClick()
         composeTestRule.onNodeWithText(Strings.REWARD_NAME_LABEL).performTextInput("Book Reward")
         composeTestRule.onNodeWithText(Strings.REWARD_ADD_TASK_BTN).performClick()
@@ -155,7 +155,7 @@ class SharedDialogsCancelUiTest {
         composeTestRule.onNodeWithText(Strings.ADD_TASK_CONFIRM_BTN).performClick()
         composeTestRule.onNodeWithText("SAVE").performClick()
 
-        composeTestRule.onNodeWithContentDescription("Tasks").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_TASKS_DESC).performClick()
         composeTestRule.onNodeWithText("Read").performClick()
 
         composeTestRule.onNodeWithText(Strings.LOG_BTN).performClick()

@@ -73,7 +73,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.earnit.app.data.EarnItUiState
 import com.earnit.app.data.RewardProgress
@@ -512,9 +511,7 @@ private fun RewardClaimOrLogButton(
                 )
                 Text(
                     Strings.REWARD_DETAIL_CLAIM_BTN,
-                    style = MaterialTheme.typography.labelSmall,
-                    letterSpacing = 0.8.sp,
-                    fontWeight = FontWeight.ExtraBold,
+                    style = buttonLabelStyle,
                     color = Color.White,
                 )
             }

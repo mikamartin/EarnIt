@@ -101,7 +101,7 @@ class SaveNavigationUiTest {
 
     @Test
     fun addTaskButton_disabledUntilRewardNameEntered() {
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithContentDescription("New Reward").performClick()
 
         composeTestRule.onNodeWithText("Add task").assertIsNotEnabled()
@@ -113,7 +113,7 @@ class SaveNavigationUiTest {
     @Test
     fun createTaskFromNewRewardEdit_popsBackAndLinksTaskOnSave() {
         // Open a new reward form.
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithContentDescription("New Reward").performClick()
         composeTestRule.onNodeWithText("Reward name").performTextInput("Pizza Night")
 
@@ -155,7 +155,7 @@ class SaveNavigationUiTest {
 
         // Wait for RewardDetailScreen, then navigate back to Home.
         composeTestRule.waitForRewardDetail()
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
 
         // Tap the home card's "+ ADD TASKS" pill.
         composeTestRule.waitUntil(timeoutMillis = 5_000) {
@@ -185,7 +185,7 @@ class SaveNavigationUiTest {
         // "+ ADD TASKS" shortcut (autoOpenAddTask=true), same entry point as the test above.
         composeTestRule.createReward("Board Game Night")
         composeTestRule.waitForRewardDetail()
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.waitUntil(timeoutMillis = 5_000) {
             composeTestRule.onAllNodesWithText(Strings.HOME_ADD_TASKS_BTN).fetchSemanticsNodes().isNotEmpty()
         }

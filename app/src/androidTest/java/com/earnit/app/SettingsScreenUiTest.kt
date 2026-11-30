@@ -66,37 +66,37 @@ class SettingsScreenUiTest {
 
     @Test
     fun nickname_editedInSettings_displaysInHomeGreeting() {
-        composeTestRule.onNodeWithContentDescription("Settings").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_SETTINGS_DESC).performClick()
         composeTestRule.onNodeWithText("Babe").performScrollTo().performTextReplacement("Zorro")
         composeTestRule.onNodeWithText("Zorro").performImeAction()
 
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithText("Earn It, Zorro!").assertIsDisplayed()
     }
 
     @Test
     fun nickname_clearedField_greetingShowsNoAddress() {
-        composeTestRule.onNodeWithContentDescription("Settings").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_SETTINGS_DESC).performClick()
         composeTestRule.onNodeWithText("Babe").performScrollTo().performTextClearance()
         composeTestRule.onNodeWithText(Strings.SETTINGS_NAME_PLACEHOLDER).performImeAction()
 
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithText("Earn It!").assertIsDisplayed()
     }
 
     @Test
     fun useRandomNickname_enabled_overridesTypedNicknameOnHomeGreeting() {
-        composeTestRule.onNodeWithContentDescription("Settings").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_SETTINGS_DESC).performClick()
         composeTestRule.onNodeWithText("Babe").performScrollTo().performTextReplacement("Zorro")
         composeTestRule.onNodeWithText("Zorro").performImeAction()
 
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithText("Earn It, Zorro!").assertIsDisplayed()
 
-        composeTestRule.onNodeWithContentDescription("Settings").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_SETTINGS_DESC).performClick()
         composeTestRule.onNodeWithContentDescription("Random name").performScrollTo().performClick()
 
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithText("Earn It, Zorro!").assertDoesNotExist()
         composeTestRule.waitUntil(timeoutMillis = 5_000) {
             composeTestRule
@@ -113,25 +113,25 @@ class SettingsScreenUiTest {
 
     @Test
     fun showQuote_toggleOff_hidesQuoteSection_toggleOn_showsItAgain() {
-        composeTestRule.onNodeWithContentDescription("Settings").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_SETTINGS_DESC).performClick()
         composeTestRule.onNodeWithContentDescription(Strings.SETTINGS_QUOTE_TOGGLE).performScrollTo().performClick()
 
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         assertEquals(
             0,
             composeTestRule.onAllNodesWithText(Strings.HOME_QUOTE_SECTION).fetchSemanticsNodes().size,
         )
 
-        composeTestRule.onNodeWithContentDescription("Settings").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_SETTINGS_DESC).performClick()
         composeTestRule.onNodeWithContentDescription(Strings.SETTINGS_QUOTE_TOGGLE).performScrollTo().performClick()
 
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithText(Strings.HOME_QUOTE_SECTION).assertIsDisplayed()
     }
 
     @Test
     fun maxRewardCount_freshInstall_defaultsToFive() {
-        composeTestRule.onNodeWithContentDescription("Settings").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_SETTINGS_DESC).performClick()
         composeTestRule
             .onNodeWithText("${Strings.SETTINGS_MAX_LABEL}: 5")
             .performScrollTo()
@@ -140,7 +140,7 @@ class SettingsScreenUiTest {
 
     @Test
     fun maxRewardCount_editedInSettingsSlider_enforcesCapOnHomeFab() {
-        composeTestRule.onNodeWithContentDescription("Settings").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_SETTINGS_DESC).performClick()
         composeTestRule
             .onNodeWithContentDescription("${Strings.SETTINGS_MAX_LABEL} 1")
             .performScrollTo()
@@ -157,7 +157,7 @@ class SettingsScreenUiTest {
 
         composeTestRule.createReward("Solo Reward", cost = "5")
 
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithContentDescription("New Reward").performClick()
 
         composeTestRule.waitUntil(timeoutMillis = 5_000) {
@@ -171,7 +171,7 @@ class SettingsScreenUiTest {
 
     @Test
     fun mascotPicker_defaultUnlockedSet_onlyPugslyAndTabbySelectable() {
-        composeTestRule.onNodeWithContentDescription("Settings").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_SETTINGS_DESC).performClick()
         composeTestRule.onNodeWithText(Strings.MASCOT_SECTION_TITLE).performScrollTo().performClick()
 
         // The row behind the dialog also shows the current mascot's name ("Pugsly"), so scope
@@ -191,7 +191,7 @@ class SettingsScreenUiTest {
 
     @Test
     fun selectedMascot_choiceOfUnlockedMascot_persistsAfterRecreate() {
-        composeTestRule.onNodeWithContentDescription("Settings").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_SETTINGS_DESC).performClick()
         composeTestRule.onNodeWithText(Strings.MASCOT_SECTION_TITLE).performScrollTo().performClick()
         composeTestRule.onNodeWithText(Strings.MASCOT_PICKER_TITLE).assertIsDisplayed()
         composeTestRule.onNodeWithText("Tabby").performClick()
@@ -199,7 +199,7 @@ class SettingsScreenUiTest {
 
         composeTestRule.activityRule.scenario.recreate()
 
-        composeTestRule.onNodeWithContentDescription("Settings").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_SETTINGS_DESC).performClick()
         composeTestRule.onNodeWithText("Tabby").assertIsDisplayed()
 
         val saved = runBlocking { settingsRepository.settings.first() }
@@ -208,7 +208,7 @@ class SettingsScreenUiTest {
 
     @Test
     fun mascotPicker_backPressDismiss_doesNotChangeSelection() {
-        composeTestRule.onNodeWithContentDescription("Settings").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_SETTINGS_DESC).performClick()
         composeTestRule.onNodeWithText(Strings.MASCOT_SECTION_TITLE).performScrollTo().performClick()
         composeTestRule.onNodeWithText(Strings.MASCOT_PICKER_TITLE).assertIsDisplayed()
 
@@ -223,7 +223,7 @@ class SettingsScreenUiTest {
 
     @Test
     fun aboutRow_navigatesToAboutScreen() {
-        composeTestRule.onNodeWithContentDescription("Settings").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_SETTINGS_DESC).performClick()
         composeTestRule.onNodeWithText(Strings.APP_NAME).performClick()
 
         composeTestRule.onNodeWithText(Strings.ABOUT_RATE_LABEL).performScrollTo().assertIsDisplayed()
@@ -231,7 +231,7 @@ class SettingsScreenUiTest {
 
     @Test
     fun aboutScreen_doesNotClaimDataNeverLeavesThePhone() {
-        composeTestRule.onNodeWithContentDescription("Settings").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_SETTINGS_DESC).performClick()
         composeTestRule.onNodeWithText(Strings.APP_NAME).performClick()
 
         // Regression guard for the backup/privacy copy fix: Auto Backup can upload to the
@@ -245,7 +245,7 @@ class SettingsScreenUiTest {
 
     @Test
     fun aboutScreen_displaysDisclaimer() {
-        composeTestRule.onNodeWithContentDescription("Settings").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_SETTINGS_DESC).performClick()
         composeTestRule.onNodeWithText(Strings.APP_NAME).performClick()
 
         composeTestRule.onNodeWithText(Strings.ABOUT_DISCLAIMER_TITLE).performScrollTo().assertIsDisplayed()
@@ -253,7 +253,7 @@ class SettingsScreenUiTest {
 
     @Test
     fun dataRow_navigatesToDataScreen() {
-        composeTestRule.onNodeWithContentDescription("Settings").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_SETTINGS_DESC).performClick()
         composeTestRule.onNodeWithText(Strings.SETTINGS_DATA_TITLE).performScrollTo().performClick()
 
         composeTestRule.onNodeWithText(Strings.SETTINGS_DATA_TITLE).assertIsDisplayed()
@@ -262,7 +262,7 @@ class SettingsScreenUiTest {
 
     @Test
     fun cloudBackupToggle_defaultsOn_turnedOff_persistsAfterRecreate() {
-        composeTestRule.onNodeWithContentDescription("Settings").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_SETTINGS_DESC).performClick()
         composeTestRule.onNodeWithText(Strings.SETTINGS_DATA_TITLE).performScrollTo().performClick()
 
         val initial = runBlocking { settingsRepository.settings.first() }
@@ -272,7 +272,7 @@ class SettingsScreenUiTest {
 
         composeTestRule.activityRule.scenario.recreate()
 
-        composeTestRule.onNodeWithContentDescription("Settings").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_SETTINGS_DESC).performClick()
         composeTestRule.onNodeWithText(Strings.SETTINGS_DATA_TITLE).performScrollTo().performClick()
         composeTestRule.onNodeWithContentDescription(Strings.DATA_CLOUD_BACKUP_TITLE).assertIsOff()
 
@@ -282,7 +282,7 @@ class SettingsScreenUiTest {
 
     @Test
     fun cleanUpRow_navigatesToCleanUpScreen() {
-        composeTestRule.onNodeWithContentDescription("Settings").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_SETTINGS_DESC).performClick()
         composeTestRule.onNodeWithText(Strings.SETTINGS_CLEANUP_ROW).performScrollTo().performClick()
 
         composeTestRule.onNodeWithText(Strings.CLEANUP_SCREEN_TITLE).assertIsDisplayed()

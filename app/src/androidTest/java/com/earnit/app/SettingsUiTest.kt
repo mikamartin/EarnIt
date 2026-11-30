@@ -17,6 +17,7 @@ import com.earnit.app.data.AppColorScheme
 import com.earnit.app.data.SettingsRepository
 import com.earnit.app.tags.Settings
 import com.earnit.app.tags.UiTest
+import com.earnit.app.ui.Strings
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import kotlinx.coroutines.flow.first
@@ -54,13 +55,13 @@ class SettingsUiTest {
 
     @Test
     fun colorScheme_selectionPersistsAfterRecreate() {
-        composeTestRule.onNodeWithContentDescription("Settings").performClick()
-        composeTestRule.onNodeWithText("Ocean Blue").performScrollTo().performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_SETTINGS_DESC).performClick()
+        composeTestRule.onNodeWithText(Strings.THEME_OCEAN_BLUE).performScrollTo().performClick()
 
         composeTestRule.activityRule.scenario.recreate()
 
-        composeTestRule.onNodeWithContentDescription("Settings").performClick()
-        composeTestRule.onNodeWithText("Ocean Blue").assertIsSelected()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_SETTINGS_DESC).performClick()
+        composeTestRule.onNodeWithText(Strings.THEME_OCEAN_BLUE).assertIsSelected()
 
         val saved = runBlocking { settingsRepository.settings.first() }
         assertEquals(AppColorScheme.OCEAN_BLUE, saved.colorScheme)
@@ -75,29 +76,29 @@ class SettingsUiTest {
         composeTestRule.createReward("Movie Night", cost = "5")
 
         // Link task to reward via Reward Detail
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithText("Movie Night").performClick()
-        composeTestRule.onNodeWithText("Add task").performClick()
+        composeTestRule.onNodeWithText(Strings.REWARD_ADD_TASK_BTN).performClick()
         composeTestRule.onNodeWithText("Push-ups").performClick()
-        composeTestRule.onNodeWithText("ADD SELECTED").performClick()
+        composeTestRule.onNodeWithText(Strings.ADD_TASK_CONFIRM_BTN).performClick()
 
         // Enable Notes required in Settings
-        composeTestRule.onNodeWithContentDescription("Settings").performClick()
-        composeTestRule.onNodeWithText("Notes required").performScrollTo()
-        composeTestRule.onNodeWithContentDescription("Notes required").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_SETTINGS_DESC).performClick()
+        composeTestRule.onNodeWithText(Strings.SETTINGS_NOTES_TOGGLE).performScrollTo()
+        composeTestRule.onNodeWithContentDescription(Strings.SETTINGS_NOTES_DESC).performClick()
 
         // Back to reward detail and open log dialog
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithText("Movie Night").performClick()
-        composeTestRule.onNodeWithText("+ LOG").performClick()
+        composeTestRule.onNodeWithText(Strings.LOG_BTN).performClick()
         // Two nodes match "Push-ups" (dialog row + linked task in background); filter to the clickable row.
         composeTestRule.onAllNodesWithText("Push-ups").filterToOne(hasClickAction()).performClick()
 
         // LOG must be disabled with no note entered
-        composeTestRule.onNodeWithText("LOG").assertIsNotEnabled()
+        composeTestRule.onNodeWithText(Strings.DIALOG_LOG_BTN).assertIsNotEnabled()
 
         // Entering a note should enable it
-        composeTestRule.onNodeWithText("Note*").performTextInput("Done 10 reps")
-        composeTestRule.onNodeWithText("LOG").assertIsEnabled()
+        composeTestRule.onNodeWithText(Strings.LOG_NOTE_MANDATORY_LABEL).performTextInput("Done 10 reps")
+        composeTestRule.onNodeWithText(Strings.DIALOG_LOG_BTN).assertIsEnabled()
     }
 }

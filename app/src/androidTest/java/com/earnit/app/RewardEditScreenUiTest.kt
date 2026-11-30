@@ -73,7 +73,7 @@ class RewardEditScreenUiTest {
 
     @Test
     fun iconPicker_selectingEmojiUpdatesButtonAndDismissesDialog() {
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithContentDescription(Strings.NEW_REWARD_DESC).performClick()
 
         // Default icon button shows the placeholder target emoji until one is picked.
@@ -88,7 +88,7 @@ class RewardEditScreenUiTest {
 
     @Test
     fun costField_digitFilterStripsNonDigits() {
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithContentDescription(Strings.NEW_REWARD_DESC).performClick()
 
         // Cost defaults to "10" on a new reward — clear it before typing the filter case.
@@ -101,7 +101,7 @@ class RewardEditScreenUiTest {
 
     @Test
     fun taskRow_mandatoryRepeatableTogglesAndUncheckRemoves() {
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithContentDescription(Strings.NEW_REWARD_DESC).performClick()
         composeTestRule.onNodeWithText(Strings.REWARD_NAME_LABEL).performTextInput("Study Time")
 
@@ -166,7 +166,7 @@ class RewardEditScreenUiTest {
 
     @Test
     fun editExistingReward_taskLinksPrepopulateFromExistingLinks() {
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithContentDescription(Strings.NEW_REWARD_DESC).performClick()
         composeTestRule.onNodeWithText(Strings.REWARD_NAME_LABEL).performTextInput("Movie Night")
 
@@ -205,7 +205,7 @@ class RewardEditScreenUiTest {
         composeTestRule.createTask("Dishes")
         composeTestRule.waitForTaskDetail()
 
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithContentDescription(Strings.NEW_REWARD_DESC).performClick()
         composeTestRule.onNodeWithText(Strings.REWARD_NAME_LABEL).performTextInput("Cleanup Weekend")
 
@@ -254,7 +254,7 @@ class RewardEditScreenUiTest {
         // Each "Create your own" tap round-trips through TaskEditScreen and back, disposing and
         // recreating RewardEditScreen's composition — taskState must survive that via
         // rememberSaveable, or the earlier task silently drops out.
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithContentDescription(Strings.NEW_REWARD_DESC).performClick()
         composeTestRule.onNodeWithText(Strings.REWARD_NAME_LABEL).performTextInput("Cleanup Weekend")
 
@@ -285,7 +285,7 @@ class RewardEditScreenUiTest {
         composeTestRule.createTask("Walk Dog")
         composeTestRule.waitForTaskDetail()
 
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithContentDescription(Strings.NEW_REWARD_DESC).performClick()
         composeTestRule.onNodeWithText(Strings.REWARD_NAME_LABEL).performTextInput("Evening Walk")
 
@@ -305,7 +305,7 @@ class RewardEditScreenUiTest {
     @Test
     fun screenCancel_popsBackWithoutSavingReward() {
         composeTestRule.cancelNewEntityAndAssertDiscarded(
-            tabContentDescription = "Prizes",
+            tabContentDescription = Strings.NAV_PRIZES_DESC,
             newEntityContentDescription = Strings.NEW_REWARD_DESC,
             nameFieldLabel = Strings.REWARD_NAME_LABEL,
             name = "Abandoned Reward",
@@ -314,7 +314,7 @@ class RewardEditScreenUiTest {
 
     @Test
     fun emojiPicker_cancelKeepsPreviousIcon() {
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithContentDescription(Strings.NEW_REWARD_DESC).performClick()
 
         composeTestRule.onNodeWithText("🎯").performClick()
@@ -342,7 +342,7 @@ class RewardEditScreenUiTest {
 
     @Test
     fun addTaskDialog_browseLibraryNavigatesToTaskLibrary() {
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithContentDescription(Strings.NEW_REWARD_DESC).performClick()
         composeTestRule.onNodeWithText(Strings.REWARD_NAME_LABEL).performTextInput("Something")
 

@@ -159,6 +159,7 @@ class EarnItViewModel
                 } else {
                     repository.updateTaskRewards(task.id, rewardLinks)
                 }
+                refreshWidgets()
             }
         }
 
@@ -180,20 +181,20 @@ class EarnItViewModel
         ) {
             viewModelScope.launch {
                 val reward =
-                    if (rewardId ==
-                        0L
-                    ) {
+                    if (rewardId == 0L) {
                         RewardEntity(name = name, cost = cost, description = description, icon = icon)
                     } else {
-                        repository
-                            .getRewardOrNull(
-                                rewardId,
-                            )?.copy(name = name, cost = cost, description = description, icon = icon)
+                        repository.getRewardOrNull(rewardId)?.copy(name = name, cost = cost, description = description, icon = icon)
                     }
+                // reward is null only if it was deleted elsewhere (e.g. this screen was left open
+                // in the background while the reward was deleted from Reward Detail) between
+                // opening this screen and saving — no-ops rather than erroring since there's
+                // nothing sensible left to save over.
                 if (reward != null) {
                     val id = repository.upsertReward(reward)
                     repository.saveRewardTasks(id, tasks)
                     if (rewardId == 0L) _pendingRewardId.value = id
+                    refreshWidgets()
                 }
             }
         }
@@ -227,6 +228,11 @@ class EarnItViewModel
             pendingClaim: Boolean = false,
             silent: Boolean = false,
         ) {
+            // settings starts at the AppSettings() seed until the real DataStore value loads (see
+            // settingsLoaded's definition above) — reading unlockedMascotIds before that resolves
+            // would treat every already-unlocked mascot as newly unlocked, firing a spurious
+            // celebration on cold start.
+            settingsLoaded.first { it }
             val state = uiState.value
             val current = settings.value.unlockedMascotIds
             val newlyUnlocked =
@@ -245,6 +251,8 @@ class EarnItViewModel
             }
         }
 
+        // Best-effort only — a widget update failure (e.g. no widget currently placed) should
+        // never interrupt the data mutation that triggered it.
         private suspend fun refreshWidgets() {
             try {
                 EarnItGlanceWidget().updateAll(context)
@@ -267,19 +275,28 @@ class EarnItViewModel
         fun deleteTask(
             taskId: Long,
             onComplete: () -> Unit,
-        ) {
-            viewModelScope.launch {
-                repository.deleteTask(taskId)
-                onComplete()
-            }
+        ) = launchAndComplete(onComplete) {
+            repository.deleteTask(taskId)
+            refreshWidgets()
         }
 
         fun deleteReward(
             rewardId: Long,
             onComplete: () -> Unit,
+        ) = launchAndComplete(onComplete) {
+            repository.deleteReward(rewardId)
+            refreshWidgets()
+        }
+
+        // Shared shape behind every mutation that just runs a suspend block and then signals
+        // completion — collapses the repeated viewModelScope.launch { ...; onComplete() }
+        // boilerplate that would otherwise appear at each call site.
+        private fun launchAndComplete(
+            onComplete: () -> Unit = {},
+            block: suspend () -> Unit,
         ) {
             viewModelScope.launch {
-                repository.deleteReward(rewardId)
+                block()
                 onComplete()
             }
         }
@@ -410,34 +427,17 @@ class EarnItViewModel
 
         // ── Cleanup ───────────────────────────────────────────────────────────────
 
-        fun clearAllLogs(onComplete: () -> Unit = {}) {
-            viewModelScope.launch {
-                repository.clearAllLogs()
-                onComplete()
-            }
-        }
+        fun clearAllLogs(onComplete: () -> Unit = {}) = launchAndComplete(onComplete) { repository.clearAllLogs() }
 
-        fun clearAllTasks(onComplete: () -> Unit = {}) {
-            viewModelScope.launch {
-                repository.clearAllTasks()
-                onComplete()
-            }
-        }
+        fun clearAllTasks(onComplete: () -> Unit = {}) = launchAndComplete(onComplete) { repository.clearAllTasks() }
 
-        fun clearAllRewards(onComplete: () -> Unit = {}) {
-            viewModelScope.launch {
-                repository.clearAllRewards()
-                onComplete()
-            }
-        }
+        fun clearAllRewards(onComplete: () -> Unit = {}) = launchAndComplete(onComplete) { repository.clearAllRewards() }
 
-        fun clearAll(onComplete: () -> Unit = {}) {
-            viewModelScope.launch {
+        fun clearAll(onComplete: () -> Unit = {}) =
+            launchAndComplete(onComplete) {
                 repository.clearAll()
                 settingsRepository.resetForWipeEverything()
-                onComplete()
             }
-        }
 
         fun importTemplate(
             template: TaskTemplate,
@@ -467,12 +467,7 @@ class EarnItViewModel
         fun debugBackdateLastLog(
             hoursAgo: Int,
             onComplete: () -> Unit = {},
-        ) {
-            viewModelScope.launch {
-                repository.debugBackdateLastLog(hoursAgo)
-                onComplete()
-            }
-        }
+        ) = launchAndComplete(onComplete) { repository.debugBackdateLastLog(hoursAgo) }
 
         fun debugGetLastLogIdleHours(onResult: (Long?) -> Unit) {
             viewModelScope.launch {

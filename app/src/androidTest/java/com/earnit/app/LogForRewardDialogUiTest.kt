@@ -69,7 +69,7 @@ class LogForRewardDialogUiTest {
         // Link the same task to two rewards, each costing exactly the task's default 4 points,
         // so a single log makes the chosen reward (and only that one) immediately claimable.
         for (rewardName in listOf("Movie Night", "Book Time")) {
-            composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+            composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
             composeTestRule.onNodeWithContentDescription(Strings.NEW_REWARD_DESC).performClick()
             composeTestRule.onNodeWithText(Strings.REWARD_NAME_LABEL).performTextInput(rewardName)
             composeTestRule.onNodeWithText(Strings.REWARD_COST_LABEL).performTextClearance()
@@ -80,7 +80,7 @@ class LogForRewardDialogUiTest {
             composeTestRule.onNodeWithText("SAVE").performClick()
         }
 
-        composeTestRule.onNodeWithContentDescription("Tasks").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_TASKS_DESC).performClick()
         composeTestRule.onNodeWithText("Push-ups").performClick()
         composeTestRule.onNodeWithText(Strings.LOG_BTN).performClick()
 
@@ -109,14 +109,14 @@ class LogForRewardDialogUiTest {
         composeTestRule.onNodeWithText(Strings.DIALOG_LOG_BTN).performClick()
 
         // Credited to the chosen reward only.
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithText("Book Time").performClick()
         composeTestRule.waitUntil(timeoutMillis = 10_000) {
             composeTestRule.onAllNodesWithText(Strings.REWARD_DETAIL_CLAIM_BTN).fetchSemanticsNodes().isNotEmpty()
         }
         composeTestRule.onNodeWithText(Strings.REWARD_DETAIL_CLAIM_BTN).assertIsDisplayed()
 
-        composeTestRule.onNodeWithContentDescription("Prizes").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_PRIZES_DESC).performClick()
         composeTestRule.onNodeWithText("Movie Night").performClick()
         composeTestRule.onNodeWithText(Strings.REWARD_DETAIL_CLAIM_BTN).assertDoesNotExist()
     }

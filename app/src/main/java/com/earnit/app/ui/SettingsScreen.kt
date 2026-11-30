@@ -212,19 +212,7 @@ private fun SettingsAppearanceSection(
     highlightedMascot: MascotId?,
     onHighlightedMascotChange: (MascotId?) -> Unit,
 ) {
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 4.dp, top = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            Strings.SETTINGS_SECTION_APPEARANCE,
-            style = MaterialTheme.typography.labelSmall,
-            fontWeight = FontWeight.ExtraBold,
-            letterSpacing = 1.2.sp,
-            color = MaterialTheme.colorScheme.secondary,
-            modifier = Modifier.weight(1f),
-        )
-    }
+    SettingsSectionHeader(Strings.SETTINGS_SECTION_APPEARANCE)
     SettingsNicknameCard(viewModel, settings)
     SettingsThemeCard(viewModel, settings)
     SettingsMascotAndQuoteCard(
@@ -287,12 +275,11 @@ private fun SettingsNicknameCard(
                             }
                         },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                // Saving itself happens in onFocusChanged below — clearing focus here triggers it,
+                // so this doesn't need to (and shouldn't, to avoid writing the value twice).
                 keyboardActions =
                     KeyboardActions(onDone = {
-                        if (!settings.useRandomNickname) {
-                            viewModel.updateNickname(nicknameText.trim())
-                            focusManager.clearFocus()
-                        }
+                        if (!settings.useRandomNickname) focusManager.clearFocus()
                     }),
                 trailingIcon = {
                     IconButton(onClick = { viewModel.refreshNickname() }) {
@@ -807,9 +794,7 @@ internal fun DangerButton(
     ) {
         Text(
             label.uppercase(),
-            style = MaterialTheme.typography.labelSmall,
-            letterSpacing = 0.8.sp,
-            fontWeight = FontWeight.ExtraBold,
+            style = buttonLabelStyle,
         )
     }
 }

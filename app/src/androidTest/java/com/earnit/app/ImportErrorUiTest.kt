@@ -41,7 +41,7 @@ class ImportErrorUiTest {
     }
 
     private fun navigateToDataScreen() {
-        composeTestRule.onNodeWithContentDescription("Settings").performClick()
+        composeTestRule.onNodeWithContentDescription(Strings.NAV_SETTINGS_DESC).performClick()
         composeTestRule.onNodeWithText(Strings.SETTINGS_DATA_SUBTITLE).performScrollTo().performClick()
     }
 
