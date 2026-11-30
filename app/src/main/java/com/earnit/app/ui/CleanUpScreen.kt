@@ -42,7 +42,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.earnit.app.viewmodel.EarnItViewModel
 import kotlinx.coroutines.launch
@@ -85,9 +84,7 @@ fun CleanUpScreen(
                 ) {
                     Text(
                         "CLEAR",
-                        style = MaterialTheme.typography.labelSmall,
-                        letterSpacing = 0.8.sp,
-                        fontWeight = FontWeight.ExtraBold,
+                        style = buttonLabelStyle,
                     )
                 }
             },
@@ -97,9 +94,7 @@ fun CleanUpScreen(
                 }) {
                     Text(
                         "CANCEL",
-                        style = MaterialTheme.typography.labelSmall,
-                        letterSpacing = 0.8.sp,
-                        fontWeight = FontWeight.ExtraBold,
+                        style = buttonLabelStyle,
                     )
                 }
             },
@@ -131,9 +126,7 @@ fun CleanUpScreen(
                 ) {
                     Text(
                         "CLEAR",
-                        style = MaterialTheme.typography.labelSmall,
-                        letterSpacing = 0.8.sp,
-                        fontWeight = FontWeight.ExtraBold,
+                        style = buttonLabelStyle,
                     )
                 }
             },
@@ -143,9 +136,7 @@ fun CleanUpScreen(
                 }) {
                     Text(
                         "CANCEL",
-                        style = MaterialTheme.typography.labelSmall,
-                        letterSpacing = 0.8.sp,
-                        fontWeight = FontWeight.ExtraBold,
+                        style = buttonLabelStyle,
                     )
                 }
             },
@@ -177,9 +168,7 @@ fun CleanUpScreen(
                 ) {
                     Text(
                         "CLEAR",
-                        style = MaterialTheme.typography.labelSmall,
-                        letterSpacing = 0.8.sp,
-                        fontWeight = FontWeight.ExtraBold,
+                        style = buttonLabelStyle,
                     )
                 }
             },
@@ -189,9 +178,7 @@ fun CleanUpScreen(
                 }) {
                     Text(
                         "CANCEL",
-                        style = MaterialTheme.typography.labelSmall,
-                        letterSpacing = 0.8.sp,
-                        fontWeight = FontWeight.ExtraBold,
+                        style = buttonLabelStyle,
                     )
                 }
             },
@@ -223,9 +210,7 @@ fun CleanUpScreen(
                 ) {
                     Text(
                         "WIPE EVERYTHING",
-                        style = MaterialTheme.typography.labelSmall,
-                        letterSpacing = 0.8.sp,
-                        fontWeight = FontWeight.ExtraBold,
+                        style = buttonLabelStyle,
                     )
                 }
             },
@@ -235,9 +220,7 @@ fun CleanUpScreen(
                 }) {
                     Text(
                         "CANCEL",
-                        style = MaterialTheme.typography.labelSmall,
-                        letterSpacing = 0.8.sp,
-                        fontWeight = FontWeight.ExtraBold,
+                        style = buttonLabelStyle,
                     )
                 }
             },

@@ -44,7 +44,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.earnit.app.data.AppSettings
 import com.earnit.app.nudge.NudgeDecider
@@ -147,9 +146,7 @@ fun DataScreen(
                     ) {
                         Text(
                             "EXPORT",
-                            style = MaterialTheme.typography.labelSmall,
-                            letterSpacing = 0.8.sp,
-                            fontWeight = FontWeight.ExtraBold,
+                            style = buttonLabelStyle,
                         )
                     }
                 }
@@ -237,9 +234,7 @@ fun DataScreen(
                         ) {
                             Text(
                                 if (fullTestDataLoaded) "LOADED" else "LOAD",
-                                style = MaterialTheme.typography.labelSmall,
-                                letterSpacing = 0.8.sp,
-                                fontWeight = FontWeight.ExtraBold,
+                                style = buttonLabelStyle,
                             )
                         }
                     }
@@ -262,9 +257,7 @@ fun DataScreen(
                         TextButton(onClick = { viewModel.disableDevMode() }) {
                             Text(
                                 "DISABLE",
-                                style = MaterialTheme.typography.labelSmall,
-                                letterSpacing = 0.8.sp,
-                                fontWeight = FontWeight.ExtraBold,
+                                style = buttonLabelStyle,
                             )
                         }
                     }

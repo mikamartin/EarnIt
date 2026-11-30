@@ -47,7 +47,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
 private val PillShape = RoundedCornerShape(50)
 private val ButtonShape = RoundedCornerShape(12.dp)
@@ -191,9 +190,7 @@ fun ClaimPillButton(
             )
             Text(
                 "CLAIM",
-                style = MaterialTheme.typography.labelSmall,
-                letterSpacing = 0.8.sp,
-                fontWeight = FontWeight.ExtraBold,
+                style = buttonLabelStyle,
                 color = Color.White,
             )
         }
@@ -264,9 +261,7 @@ fun LogPillButton(
     ) {
         Text(
             label,
-            style = MaterialTheme.typography.labelSmall,
-            letterSpacing = 0.8.sp,
-            fontWeight = FontWeight.ExtraBold,
+            style = buttonLabelStyle,
             color = if (enabled) accentColor else Color(0xFFB0A898),
         )
     }

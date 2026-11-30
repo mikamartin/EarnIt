@@ -807,9 +807,7 @@ internal fun DangerButton(
     ) {
         Text(
             label.uppercase(),
-            style = MaterialTheme.typography.labelSmall,
-            letterSpacing = 0.8.sp,
-            fontWeight = FontWeight.ExtraBold,
+            style = buttonLabelStyle,
         )
     }
 }

@@ -49,7 +49,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.SnackbarDuration
@@ -89,7 +88,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.earnit.app.data.EarnItUiState
 import com.earnit.app.data.RewardProgress
@@ -385,9 +383,7 @@ private fun TaskEditDialogs(
                 ) {
                     Text(
                         "DELETE",
-                        style = MaterialTheme.typography.labelSmall,
-                        letterSpacing = 0.8.sp,
-                        fontWeight = FontWeight.ExtraBold,
+                        style = buttonLabelStyle,
                     )
                 }
             },
@@ -395,9 +391,7 @@ private fun TaskEditDialogs(
                 TextButton(onClick = onDismissDeleteDialog) {
                     Text(
                         "CANCEL",
-                        style = MaterialTheme.typography.labelSmall,
-                        letterSpacing = 0.8.sp,
-                        fontWeight = FontWeight.ExtraBold,
+                        style = buttonLabelStyle,
                     )
                 }
             },
@@ -478,13 +472,7 @@ private fun TaskIconAndNameField(
                 shape = RoundedCornerShape(12.dp),
                 singleLine = true,
                 isError = nameConflict,
-                colors =
-                    OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = MaterialTheme.colorScheme.primary,
-                        unfocusedBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f),
-                        focusedLabelColor = MaterialTheme.colorScheme.primary,
-                        unfocusedLabelColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.6f),
-                    ),
+                colors = earnItTextFieldColors,
             )
         }
         if (nameConflict) {
@@ -706,13 +694,7 @@ private fun TaskPointsSection(
                         imeAction = ImeAction.Done,
                     ),
                 keyboardActions = KeyboardActions(onDone = { onPointsImeDone() }),
-                colors =
-                    OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = MaterialTheme.colorScheme.primary,
-                        unfocusedBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f),
-                        focusedLabelColor = MaterialTheme.colorScheme.primary,
-                        unfocusedLabelColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.6f),
-                    ),
+                colors = earnItTextFieldColors,
             )
         }
     }
@@ -947,9 +929,7 @@ fun EmojiPickerDialog(
             TextButton(onClick = onDismiss) {
                 Text(
                     "CANCEL",
-                    style = MaterialTheme.typography.labelSmall,
-                    letterSpacing = 0.8.sp,
-                    fontWeight = FontWeight.ExtraBold,
+                    style = buttonLabelStyle,
                 )
             }
         },
