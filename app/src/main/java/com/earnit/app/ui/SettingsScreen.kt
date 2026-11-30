@@ -275,12 +275,11 @@ private fun SettingsNicknameCard(
                             }
                         },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                // Saving itself happens in onFocusChanged below — clearing focus here triggers it,
+                // so this doesn't need to (and shouldn't, to avoid writing the value twice).
                 keyboardActions =
                     KeyboardActions(onDone = {
-                        if (!settings.useRandomNickname) {
-                            viewModel.updateNickname(nicknameText.trim())
-                            focusManager.clearFocus()
-                        }
+                        if (!settings.useRandomNickname) focusManager.clearFocus()
                     }),
                 trailingIcon = {
                     IconButton(onClick = { viewModel.refreshNickname() }) {
