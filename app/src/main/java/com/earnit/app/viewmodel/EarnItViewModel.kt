@@ -181,16 +181,15 @@ class EarnItViewModel
         ) {
             viewModelScope.launch {
                 val reward =
-                    if (rewardId ==
-                        0L
-                    ) {
+                    if (rewardId == 0L) {
                         RewardEntity(name = name, cost = cost, description = description, icon = icon)
                     } else {
-                        repository
-                            .getRewardOrNull(
-                                rewardId,
-                            )?.copy(name = name, cost = cost, description = description, icon = icon)
+                        repository.getRewardOrNull(rewardId)?.copy(name = name, cost = cost, description = description, icon = icon)
                     }
+                // reward is null only if it was deleted elsewhere (e.g. this screen was left open
+                // in the background while the reward was deleted from Reward Detail) between
+                // opening this screen and saving — no-ops rather than erroring since there's
+                // nothing sensible left to save over.
                 if (reward != null) {
                     val id = repository.upsertReward(reward)
                     repository.saveRewardTasks(id, tasks)

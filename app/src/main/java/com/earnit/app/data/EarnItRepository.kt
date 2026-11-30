@@ -132,6 +132,10 @@ class EarnItRepository
 
         // ── Logging ───────────────────────────────────────────────────────────────
 
+        // No-ops silently (archived reward, or a non-repeatable task already logged) rather than
+        // surfacing an error: both guards exist for races the UI already prevents in the normal
+        // flow (loggableTasks filters out exactly these cases before the log button is even
+        // shown), so a real user should never hit either path.
         suspend fun logCompletion(
             task: TaskEntity,
             rewardId: Long,
